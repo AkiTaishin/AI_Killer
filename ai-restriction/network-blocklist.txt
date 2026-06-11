@@ -1,0 +1,66 @@
+# 新入社員研修: ブラウザ経由の AI サービス ブロックリスト (社内 DNS / プロキシ / FW 向け)
+#
+# 目的:
+#   Edge ポリシーだけでは防げない「Web 版 AI サービス」へのアクセスを抑止する。
+#   Teams / Office / Visual Studio 等の Microsoft 製品向け通信は対象外とする。
+#
+# 使い方:
+#   社内 DNS またはプロキシ / ファイアウォール担当者が、研修期間中 (約2か月) だけ適用してください。
+#   研修終了後は本リストの適用を解除してください。
+#
+# 注意:
+#   - google.com は検索に必要なためブロックしません (udm=14 付き URL を端末側で既定化済み)。
+#   - bing.com/search は端末ポリシー (URLBlocklist) でもブロック済みです。
+#   - 検索結果ページ上の AI 概要は検索エンジン側の機能のため、完全遮断は困難です。
+#   - HTTPS 検査が可能な場合、下記 Bing AI 関連ドメインのブロックを推奨します。
+#   - 完全遮断は困難なため、「実現可能範囲外は信頼する」前提で運用してください。
+
+# --- 主要な Web 版 AI チャット (推奨: ブロック) ---
+chat.openai.com
+chatgpt.com
+api.openai.com
+oaistatic.com
+oaiusercontent.com
+cdn.oaistatic.com
+
+claude.ai
+api.anthropic.com
+
+gemini.google.com
+aistudio.google.com
+bard.google.com
+
+perplexity.ai
+pplx.ai
+
+poe.com
+you.com
+meta.ai
+copilot.microsoft.com
+sydney.bing.com
+edgeservices.bing.com
+copilotsearch.bing.com
+www.bing.com/chat
+
+# --- Bing 検索 AI を抑える DNS 案 (ネットワーク担当向け・任意) ---
+#   www.bing.com の CNAME を nochat.bing.com に向ける方法がある (社内 DNS のみ有効)。
+#   社外ネットワークでは端末ポリシー + 下記ドメインブロックを併用してください。
+
+# --- ブラウザ拡張の更新元 (拡張機能は端末側でも禁止済み) ---
+clients2.google.com/service/update2/crx
+
+# --- 参考: 検索結果 AI を URL パスで抑える場合 (プロキシが対応している場合) ---
+#   Google AI モード回避: 既定検索 URL に udm=14 を付与 (端末スクリプトで設定済み)
+#   例: {google:baseURL}search?udm=14&q={searchTerms}
+#
+#   Bing Copilot チャット:
+#   /chat
+#   /copilot
+
+# --- ブロックしない ---
+# teams.microsoft.com
+# *.office.com
+# *.office365.com
+# *.visualstudio.com
+# marketplace.visualstudio.com
+# update.code.visualstudio.com
